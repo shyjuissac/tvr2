@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E1014</color>
+    <color name="surface">#1C2028</color>
+    <color name="surface_pressed">#2C323D</color>
+    <color name="dpad">#171A21</color>
+    <color name="text">#E8EAED</color>
+    <color name="text_dim">#8A919E</color>
+    <color name="accent">#21B8A6</color>
+    <color name="power">#E5484D</color>
+    <color name="key_red">#E5484D</color>
+    <color name="key_green">#30A46C</color>
+    <color name="key_yellow">#F5D90A</color>
+    <color name="key_blue">#3E63DD</color>
+</resources>

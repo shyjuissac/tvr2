@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+app/src/main/assets/*.pem
+app/src/main/assets/*.pkcs8
+app/src/main/assets/*.key
+app/src/main/assets/*.cer

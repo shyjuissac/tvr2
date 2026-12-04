@@ -1,0 +1,2 @@
+Optional: place client_cert.pem and client_key.pem here before building
+and the app will use them automatically (you can also load them inside the app).

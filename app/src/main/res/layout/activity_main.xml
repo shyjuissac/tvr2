@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Any view whose android:tag starts with KEY_ sends that key to the TV. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <!-- Top bar: status, settings, power -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_round"
+                android:contentDescription="Settings"
+                android:padding="14dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_tune"
+                android:tint="@color/text" />
+
+            <LinearLayout
+                android:id="@+id/statusBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/statusDot"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/status_dot" />
+
+                    <TextView
+                        android:id="@+id/tvName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Hisense TV"
+                        android:textColor="@color/text"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:maxLines="3"
+                    android:text="Not connected"
+                    android:textColor="@color/text_dim"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnPower"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_power"
+                android:contentDescription="Power"
+                android:padding="14dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_power"
+                android:tint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Back / Home / Menu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <ImageButton style="@style/IconKey" android:contentDescription="Back" android:src="@drawable/ic_back" android:tag="KEY_RETURNS" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Home" android:src="@drawable/ic_home" android:tag="KEY_HOME" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Menu" android:src="@drawable/ic_menu" android:tag="KEY_MENU" />
+        </LinearLayout>
+
+        <!-- D-pad -->
+        <FrameLayout
+            android:layout_width="236dp"
+            android:layout_height="236dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/dpad_bg">
+
+            <TextView style="@style/ArrowKey" android:layout_gravity="top|center_horizontal" android:layout_marginTop="4dp" android:contentDescription="Up" android:tag="KEY_UP" android:text="▲" />
+            <TextView style="@style/ArrowKey" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:contentDescription="Down" android:tag="KEY_DOWN" android:text="▼" />
+            <TextView style="@style/ArrowKey" android:layout_gravity="start|center_vertical" android:layout_marginStart="4dp" android:contentDescription="Left" android:tag="KEY_LEFT" android:text="◀" />
+            <TextView style="@style/ArrowKey" android:layout_gravity="end|center_vertical" android:layout_marginEnd="4dp" android:contentDescription="Right" android:tag="KEY_RIGHT" android:text="▶" />
+
+            <TextView
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="center"
+                android:background="@drawable/btn_ok"
+                android:contentDescription="OK"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:tag="KEY_OK"
+                android:text="OK"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+        </FrameLayout>
+
+        <!-- Volume / middle keys / Channel -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="68dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rocker_bg"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView style="@style/RockerKey" android:contentDescription="Volume up" android:tag="KEY_VOLUMEUP" android:text="+" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VOL"
+                    android:textColor="@color/text_dim"
+                    android:textSize="12sp" />
+                <TextView style="@style/RockerKey" android:contentDescription="Volume down" android:tag="KEY_VOLUMEDOWN" android:text="−" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <ImageButton
+                    style="@style/IconKey"
+                    android:layout_width="match_parent"
+                    android:layout_weight="0"
+                    android:contentDescription="Mute"
+                    android:src="@drawable/ic_mute"
+                    android:tag="KEY_MUTE" />
+
+                <TextView
+                    style="@style/Key"
+                    android:layout_width="match_parent"
+                    android:layout_weight="0"
+                    android:tag="KEY_EXIT"
+                    android:text="Exit" />
+
+                <ImageButton
+                    android:id="@+id/btnNumbers"
+                    style="@style/IconKey"
+                    android:layout_width="match_parent"
+                    android:layout_weight="0"
+                    android:contentDescription="Number pad"
+                    android:src="@drawable/ic_dialpad" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="68dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rocker_bg"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView style="@style/RockerKey" android:contentDescription="Channel up" android:tag="KEY_CHANNELUP" android:text="▲" android:textSize="16sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CH"
+                    android:textColor="@color/text_dim"
+                    android:textSize="12sp" />
+                <TextView style="@style/RockerKey" android:contentDescription="Channel down" android:tag="KEY_CHANNELDOWN" android:text="▼" android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Number pad (hidden until toggled) -->
+        <LinearLayout
+            android:id="@+id/numberPad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/Key" android:tag="KEY_1" android:text="1" />
+                <TextView style="@style/Key" android:tag="KEY_2" android:text="2" />
+                <TextView style="@style/Key" android:tag="KEY_3" android:text="3" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/Key" android:tag="KEY_4" android:text="4" />
+                <TextView style="@style/Key" android:tag="KEY_5" android:text="5" />
+                <TextView style="@style/Key" android:tag="KEY_6" android:text="6" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/Key" android:tag="KEY_7" android:text="7" />
+                <TextView style="@style/Key" android:tag="KEY_8" android:text="8" />
+                <TextView style="@style/Key" android:tag="KEY_9" android:text="9" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/Key" android:tag="KEY_SUBTITLE" android:text="Subs" android:textSize="14sp" />
+                <TextView style="@style/Key" android:tag="KEY_0" android:text="0" />
+                <TextView style="@style/Key" android:tag="KEY_CHANNELDOT" android:text="•" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Media -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <ImageButton style="@style/IconKey" android:contentDescription="Rewind" android:src="@drawable/ic_rewind" android:tag="KEY_BACK" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Play" android:src="@drawable/ic_play" android:tag="KEY_PLAY" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Pause" android:src="@drawable/ic_pause" android:tag="KEY_PAUSE" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Stop" android:src="@drawable/ic_stop" android:tag="KEY_STOP" />
+            <ImageButton style="@style/IconKey" android:contentDescription="Fast forward" android:src="@drawable/ic_ffwd" android:tag="KEY_FORWARDS" />
+        </LinearLayout>
+
+        <!-- Colour keys -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <View android:layout_width="0dp" android:layout_height="22dp" android:layout_margin="6dp" android:layout_weight="1" android:background="@drawable/key_red" android:contentDescription="Red" android:tag="KEY_RED" />
+            <View android:layout_width="0dp" android:layout_height="22dp" android:layout_margin="6dp" android:layout_weight="1" android:background="@drawable/key_green" android:contentDescription="Green" android:tag="KEY_GREEN" />
+            <View android:layout_width="0dp" android:layout_height="22dp" android:layout_margin="6dp" android:layout_weight="1" android:background="@drawable/key_yellow" android:contentDescription="Yellow" android:tag="KEY_YELLOW" />
+            <View android:layout_width="0dp" android:layout_height="22dp" android:layout_margin="6dp" android:layout_weight="1" android:background="@drawable/key_blue" android:contentDescription="Blue" android:tag="KEY_BLUE" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
