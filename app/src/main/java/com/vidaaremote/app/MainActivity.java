@@ -443,7 +443,7 @@ public class MainActivity extends Activity implements VidaaClient.Callback {
                 final String host = base + i;
                 jobs.add(pool.submit(() -> {
                     try (Socket s = new Socket()) {
-                        s.connect(new InetSocketAddress(host, VidaaClient.PORT), 600);
+                        s.connect(new InetSocketAddress(host, VidaaClient.PORT), 1200);
                         return host;
                     } catch (IOException e) {
                         return null;
@@ -453,7 +453,7 @@ public class MainActivity extends Activity implements VidaaClient.Callback {
             List<String> found = new ArrayList<>();
             for (Future<String> f : jobs) {
                 try {
-                    String h = f.get(5, TimeUnit.SECONDS);
+                    String h = f.get(8, TimeUnit.SECONDS);
                     if (h != null) found.add(h);
                 } catch (Exception ignored) { }
             }
@@ -478,15 +478,18 @@ public class MainActivity extends Activity implements VidaaClient.Callback {
     }
 
     private String localSubnetPrefix() {
+        // Use the Wi-Fi network specifically: with a VPN on, the "active" network is the VPN.
         ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        Network n = cm.getActiveNetwork();
-        if (n == null) return null;
-        LinkProperties lp = cm.getLinkProperties(n);
-        if (lp == null) return null;
-        for (LinkAddress la : lp.getLinkAddresses()) {
-            if (la.getAddress() instanceof Inet4Address) {
-                String ip = la.getAddress().getHostAddress();
-                return ip.substring(0, ip.lastIndexOf('.') + 1);
+        for (Network n : cm.getAllNetworks()) {
+            android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(n);
+            if (caps == null || !caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) continue;
+            LinkProperties lp = cm.getLinkProperties(n);
+            if (lp == null) continue;
+            for (LinkAddress la : lp.getLinkAddresses()) {
+                if (la.getAddress() instanceof Inet4Address) {
+                    String ip = la.getAddress().getHostAddress();
+                    return ip.substring(0, ip.lastIndexOf('.') + 1);
+                }
             }
         }
         return null;
